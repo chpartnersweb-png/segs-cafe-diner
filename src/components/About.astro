@@ -13,6 +13,7 @@ import SectionLabel from './SectionLabel.astro';
     <div class="about-copy">
       <SectionLabel number="01" text="WHAT MAKES SEGS" />
       <h2 id="about-heading" data-reveal>肉のうまみを、<br /><span>まっすぐに。</span></h2>
+      <p class="about-introduction" data-reveal>千葉県成田市並木町のハンバーガー＆ダイナー、Segs Cafe&Diner（セグズ）です。</p>
       <p class="about-lead" data-reveal>大きく口を開けて、思いきり。<br />おいしいものをほおばると、<br />いつもの一日が、ちょっといい日になる。</p>
       <dl class="about-points">
         <div data-reveal><dt><span>01</span>100% BEEF</dt><dd>ビーフ100%の粗挽きパティ。<br />肉のうまみを楽しむ、オリジナルバーガー。</dd></div>
@@ -40,6 +41,7 @@ import SectionLabel from './SectionLabel.astro';
   .about-copy h2 { font-size: clamp(30px, 3.45vw, 48px); line-height: 1.65; letter-spacing: .09em; }
   .about-copy h2 span { background: linear-gradient(transparent 75%, var(--yellow) 75%, var(--yellow) 94%, transparent 94%); }
   .about-lead { margin-top: 24px; font-size: 14px; line-height: 2.1; }
+  .about-introduction { margin-top: 24px; font-size: 13px; line-height: 2; }
   .about-points { margin-top: 32px; border-top: 1px solid var(--line-dark); }
   .about-points > div { padding-block: 20px; border-bottom: 1px solid var(--line-dark); }
   .about-points dt { display: flex; align-items: center; gap: 13px; font: 700 19px/1 var(--font-display); letter-spacing: .04em; }

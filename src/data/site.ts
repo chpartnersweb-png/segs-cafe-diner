@@ -6,6 +6,7 @@ import teriyakiBurger from '../assets/teriyaki-burger.png';
 
 export const site = {
   name: 'Segs Cafe&Diner',
+  japaneseName: 'セグズ カフェ＆ダイナー',
   existingWebsite: 'https://www.segs-diner.com/',
   foodMenu: 'https://www.segs-diner.com/contents/category/food/',
   drinkMenu: 'https://www.segs-diner.com/contents/category/drink/',
