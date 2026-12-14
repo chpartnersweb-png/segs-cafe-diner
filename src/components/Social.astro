@@ -7,13 +7,13 @@ import SectionLabel from './SectionLabel.astro';
 ---
 <section class="social section theme-dark" aria-labelledby="social-heading">
   <div class="social-grid container">
-    <figure class="social-photo" data-reveal><Image src={exterior} alt="銀色のトレーラーと緑に囲まれたSegs Cafe&Dinerの外観" widths={[480, 720, 1000]} sizes="(max-width: 680px) 86vw, 44vw" width={1477} height={1108} format="webp" loading="lazy" /><figcaption><span>COME FOR THE BURGERS.<br />STAY FOR THE MOMENTS.</span><Icon name="star" size={24} /></figcaption></figure>
+    <figure class="social-photo" data-reveal><Image src={exterior} alt="銀色のトレーラーと緑に囲まれたSegs Cafe&Dinerの外観" widths={[480, 720, 1000]} sizes="(max-width: 680px) 86vw, 44vw" width={1477} height={1108} format="webp" loading="lazy" /><figcaption><span>COME FOR THE BURGERS.<br />STAY FOR THE MOMENTS.</span></figcaption></figure>
     <div class="social-copy" data-reveal>
       <SectionLabel text="FOLLOW ALONG / INSTAGRAM" />
       <h2 class="display" id="social-heading" lang="en">HELLO,<br /><span>SEGS!</span></h2>
       <h3>Segsのいまを、Instagramで。</h3>
       <p>お店からのお知らせや、日々のひとこま。<br />最新情報は公式Instagramをご覧ください。</p>
-      <a class="social-account" href={site.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={24} /><span>{site.instagramHandle}</span><Icon name="diagonal" size={22} /><span class="sr-only">公式Instagramを開く</span></a>
+      <a class="social-account" href={site.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={24} /><span>{site.instagramHandle}</span><span class="sr-only">公式Instagramを開く</span></a>
     </div>
   </div>
 </section>
@@ -24,16 +24,13 @@ import SectionLabel from './SectionLabel.astro';
   .social-photo { position: relative; padding: 9px; background: var(--paper); color: var(--ink); transform: rotate(-3deg); }
   .social-photo img { width: 100%; }
   .social-photo figcaption { display: flex; align-items: center; gap: 20px; justify-content: space-between; padding: 18px 12px 12px; font: 600 16px/1.2 var(--font-display); letter-spacing: .06em; }
-  .social-photo figcaption :global(svg) { color: var(--red); }
   .social-copy .display { font-size: clamp(86px, 10vw, 136px); }
   .social-copy .display span { color: var(--yellow); }
   .social-copy h3 { margin-top: 28px; font-size: 20px; }
   .social-copy > p { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 2; }
   .social-account { display: flex; gap: 18px; align-items: center; border-block: 1px solid var(--line-light); margin-top: 30px; padding-block: 22px; }
   .social-account > span:not(.sr-only) { font: 500 24px/1 var(--font-display); letter-spacing: .025em; }
-  .social-account > :global(svg:last-of-type) { margin-left: auto; transition: transform .2s; }
   .social-account:hover { color: var(--yellow); }
-  .social-account:hover > :global(svg:last-of-type) { transform: translate(3px, -3px); }
   @media (max-width: 960px) { .social-grid { gap: 42px; } .social-copy h3 { font-size: 17px; } }
   @media (max-width: 680px) {
     .social-grid { grid-template-columns: 1fr; gap: 48px; }

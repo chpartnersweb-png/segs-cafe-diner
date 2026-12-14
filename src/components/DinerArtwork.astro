@@ -1,0 +1,17 @@
+---
+import sign from '../assets/decor/segs-diner-sign.svg?raw';
+import plate from '../assets/decor/beef-patty-plate.svg?raw';
+import trailer from '../assets/decor/trailer-line-art.svg?raw';
+
+interface Props {
+  kind: 'sign' | 'plate' | 'trailer';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const artwork = { sign, plate, trailer };
+---
+<div class:list={['diner-artwork', className]} data-artwork={kind} aria-hidden="true" set:html={artwork[kind]} />
+<style>
+  .diner-artwork { line-height: 0; }
+  .diner-artwork :global(svg) { display: block; width: 100%; height: auto; }
+</style>

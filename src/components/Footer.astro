@@ -9,15 +9,15 @@ import Icon from './Icon.astro';
     <div class="footer-top">
       <a class="footer-brand" href="#top" aria-label="Segs Cafe&Diner トップへ"><Image src={logo} alt="Segs Cafe&Dinerのロゴ" width={100} height={114} format="webp" loading="lazy" /><span><strong>GOOD FOOD.<br />HAPPY YOU.</strong><small>ほおばる幸せ。広がる楽しさ。</small></span></a>
       <nav class="footer-nav" aria-label="フッターナビゲーション">{navigation.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
-      <div class="footer-contact"><p>{site.name}<br />〒{site.postalCode} {site.address}</p><a class="footer-phone" href={site.telephoneHref}>{site.telephone}</a><p class="footer-hours">{site.hours.map((hours) => <span>{hours.time}（L.O. {hours.lastOrder}）</span>)}<span>月曜日定休 ／ お支払いは現金のみ</span></p><a class="footer-instagram" href={site.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={19} />INSTAGRAM<Icon name="diagonal" size={17} /></a></div>
+      <div class="footer-contact"><p>{site.name}<br />〒{site.postalCode} {site.address}</p><a class="footer-phone" href={site.telephoneHref}>{site.telephone}</a><p class="footer-hours">{site.hours.map((hours) => <span>{hours.time}（L.O. {hours.lastOrder}）</span>)}<span>月曜日定休 ／ お支払いは現金のみ</span></p><a class="footer-instagram" href={site.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={19} />INSTAGRAM</a><a class="footer-existing" href={site.existingWebsite}>既存ホームページを見る</a></div>
     </div>
-    <div class="footer-wordmark" aria-hidden="true"><span>SEGS</span><Icon name="star" size={90} /><span>CAFE&DINER</span></div>
-    <div class="footer-bottom"><p>© {new Date().getFullYear()} Segs Cafe&Diner</p><span>NARITA, CHIBA, JAPAN</span><a href="#top">BACK TO TOP<Icon name="up" size={18} /></a></div>
+    <div class="footer-wordmark" aria-hidden="true"><span>SEGS</span><span>CAFE&DINER</span></div>
+    <div class="footer-bottom"><p>© {new Date().getFullYear()} Segs Cafe&Diner</p><span>NARITA, CHIBA, JAPAN</span><a href="#top">BACK TO TOP</a></div>
   </div>
 </footer>
 <nav class="mobile-contact-bar" aria-label="来店・お問い合わせ">
   <a href={site.telephoneHref}><Icon name="phone" size={19} /><span><small>CALL US</small>電話する</span></a>
-  <a href={site.map} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={20} /><span><small>FIND US</small>地図を見る</span><Icon name="diagonal" size={16} /></a>
+  <a href={site.map} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={20} /><span><small>FIND US</small>地図を見る</span></a>
 </nav>
 
 <style>
@@ -38,9 +38,10 @@ import Icon from './Icon.astro';
   .footer-hours span { display: block; }
   .footer-instagram { display: inline-flex; align-items: center; gap: 14px; font: 600 13px/1 var(--font-display); letter-spacing: .08em; padding-block: 12px; margin-top: 14px; }
   .footer-instagram:hover { color: var(--yellow); }
+  .footer-existing { display: block; width: fit-content; padding-block: 10px; border-bottom: 1px solid var(--line-light); font-size: 11px; transition: color .25s, border-color .25s; }
+  .footer-existing:hover { color: var(--yellow); border-color: var(--yellow); }
   .footer-wordmark { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding-top: 64px; padding-bottom: 25px; font: 800 clamp(70px, 11.65vw, 176px)/.84 var(--font-display); letter-spacing: -.02em; color: var(--paper); }
   .footer-wordmark > span { white-space: nowrap; }
-  .footer-wordmark > :global(svg) { width: clamp(40px, 6vw, 80px); height: auto; color: var(--yellow); }
   .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 25px; border-top: 1px solid var(--line-light); }
   .footer-bottom p { font-size: 9px; color: var(--muted); }
   .footer-bottom > span { font: 500 10px/1 var(--font-display); letter-spacing: .14em; color: var(--muted); }
@@ -61,7 +62,6 @@ import Icon from './Icon.astro';
     .footer-contact > p:first-child { font-size: 11px; }
     .footer-phone { font-size: 32px; }
     .footer-wordmark { gap: 10px; padding-top: 48px; padding-bottom: 22px; font-size: 10.9vw; }
-    .footer-wordmark > :global(svg) { width: 24px; }
     .footer-bottom { flex-wrap: wrap; gap: 18px; padding-block: 22px; }
     .footer-bottom p { font-size: 8px; }
     .footer-bottom > span { display: none; }

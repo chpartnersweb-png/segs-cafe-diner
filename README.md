@@ -29,7 +29,7 @@ npm run preview
 
 | 内容 | ファイル |
 | --- | --- |
-| 店名・住所・電話・営業時間・SNS・メニュー名・サービス | `src/data/site.ts` |
+| 店名・住所・電話・営業時間・SNS・メニュー名・サービス・既存HPへのURL | `src/data/site.ts` |
 | ページ全体の組み合わせ | `src/pages/index.astro` |
 | 各セクションの文章・レイアウト・専用CSS | `src/components/*.astro` |
 | 色・フォント・共通ボタン・余白 | `src/styles/global.css` |
@@ -37,6 +37,8 @@ npm run preview
 | title・description・構造化データ・OGP | `src/layouts/SiteLayout.astro` |
 | 制作計画 | `docs/website-plan.md` |
 | 実装内容と確認時のメモ | `docs/implementation-notes.md` |
+| 既存HPへの導線・装飾素材・デザイン修正の内容 | `docs/design-revision.md` |
+| 看板・プレート・トレーラー線画・紙の質感 | `src/assets/decor/` |
 
 ## 公開前の設定
 

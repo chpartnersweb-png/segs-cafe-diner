@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128" fill="none">
+  <rect x="7" y="9" width="188" height="114" rx="8" fill="#b7352c"/>
+  <rect x="3" y="3" width="188" height="114" rx="8" fill="#e4b33b" stroke="#191714" stroke-width="1.5"/>
+  <rect x="9" y="9" width="176" height="102" rx="4" stroke="#191714"/>
+  <path d="M22 31h22m106 0h22M22 87h150M22 91h150" stroke="#191714"/>
+  <text x="97" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#191714">SEGS ORIGINAL</text>
+  <text x="97" y="79" text-anchor="middle" font-family="Impact, 'Arial Narrow', sans-serif" font-size="49" fill="#191714" textLength="132" lengthAdjust="spacingAndGlyphs">100%</text>
+  <text x="97" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.8" fill="#191714">BEEF PATTY</text>
+</svg>

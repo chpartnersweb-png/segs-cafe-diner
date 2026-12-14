@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" fill="none">
+  <path d="M22 12h396a10 10 0 0 1 10 10v116a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10Z" fill="#b7352c"/>
+  <rect x="5" y="5" width="422" height="142" rx="11" fill="#e4b33b" stroke="#f4ecd8" stroke-width="2"/>
+  <rect x="12" y="12" width="408" height="128" rx="6" stroke="#2a211b" stroke-width="1.5"/>
+  <path d="M23 104h385M23 108h385" stroke="#2a211b" stroke-width="1"/>
+  <text x="219" y="91" text-anchor="middle" font-family="Impact, 'Arial Narrow', sans-serif" font-size="82" letter-spacing="7" fill="#b7352c" textLength="279" lengthAdjust="spacingAndGlyphs">SEGS</text>
+  <text x="216" y="88" text-anchor="middle" font-family="Impact, 'Arial Narrow', sans-serif" font-size="82" letter-spacing="7" fill="#191714" textLength="279" lengthAdjust="spacingAndGlyphs">SEGS</text>
+  <text x="216" y="130" text-anchor="middle" font-family="'Arial Narrow', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="6" fill="#2a211b">CAFE &amp; DINER</text>
+  <g fill="#2a211b"><circle cx="26" cy="26" r="2"/><circle cx="406" cy="26" r="2"/><circle cx="26" cy="126" r="2"/><circle cx="406" cy="126" r="2"/></g>
+</svg>

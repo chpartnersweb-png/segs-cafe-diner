@@ -6,6 +6,9 @@ import teriyakiBurger from '../assets/teriyaki-burger.png';
 
 export const site = {
   name: 'Segs Cafe&Diner',
+  existingWebsite: 'https://www.segs-diner.com/',
+  foodMenu: 'https://www.segs-diner.com/contents/category/food/',
+  drinkMenu: 'https://www.segs-diner.com/contents/category/drink/',
   telephone: '0476-77-7181',
   telephoneHref: 'tel:0476777181',
   postalCode: '286-0045',

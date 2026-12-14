@@ -142,11 +142,26 @@ motion.add({
   }
 
   gsap.from('[data-hero-reveal]', {
-    y: 20, opacity: 0, duration: .75, stagger: .1, ease: 'power2.out', clearProps: 'transform,opacity',
+    y: 16, opacity: 0, duration: .65, stagger: .1, delay: .12, ease: 'power2.out', clearProps: 'transform,opacity',
+  });
+  gsap.from('[data-hero-line]', {
+    yPercent: 110, duration: .8, stagger: .1, ease: 'power3.out', clearProps: 'transform',
   });
   gsap.from('[data-hero-visual]', {
-    y: 28, opacity: 0, duration: 1, delay: .2, ease: 'power2.out', clearProps: 'transform,opacity',
+    y: 24, opacity: 0, duration: .85, delay: .16, ease: 'power2.out', clearProps: 'transform,opacity',
   });
+  gsap.from('[data-hero-label]', {
+    y: 12, opacity: 0, duration: .55, stagger: .12, delay: .5, ease: 'power2.out', clearProps: 'transform,opacity',
+  });
+  for (const artwork of document.querySelectorAll<HTMLElement>('[data-artwork="trailer"]')) {
+    gsap.from(artwork, {
+      opacity: 0,
+      duration: .7,
+      ease: 'power1.out',
+      clearProps: 'opacity',
+      scrollTrigger: { trigger: artwork, start: 'top 88%', once: true },
+    });
+  }
   for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
     gsap.from(element, {
       y: 24, opacity: 0, duration: .7, ease: 'power2.out', clearProps: 'transform,opacity',

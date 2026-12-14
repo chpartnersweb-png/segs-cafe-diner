@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" fill="none" stroke="#2a211b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A continuous body outline with matching arches for two tandem wheels. -->
+  <path d="M128 226V122c0-43 34-72 78-72h344c44 0 78 29 78 72v104H419a33 33 0 0 0-66 0h-8a33 33 0 0 0-66 0H128Z"/>
+  <path d="M144 119c1-32 28-55 63-55h342c35 0 62 23 63 55" stroke-width="1.2"/>
+  <rect x="240" y="40" width="56" height="10" rx="3" stroke-width="1.6"/>
+  <!-- Even window frames, set on the same baseline. -->
+  <rect x="170" y="100" width="100" height="64" rx="7"/>
+  <rect x="178" y="108" width="84" height="48" rx="3" stroke-width="1.2"/>
+  <path d="M220 108v48" stroke-width="1.2"/>
+  <rect x="302" y="100" width="90" height="64" rx="7"/>
+  <rect x="310" y="108" width="74" height="48" rx="3" stroke-width="1.2"/>
+  <path d="M347 108v48" stroke-width="1.2"/>
+  <rect x="548" y="100" width="44" height="64" rx="7"/>
+  <rect x="556" y="108" width="28" height="48" rx="3" stroke-width="1.2"/>
+  <!-- A level entrance door and a short, connected two-step stair. -->
+  <rect x="440" y="86" width="68" height="140" rx="8"/>
+  <rect x="451" y="100" width="46" height="58" rx="5" stroke-width="1.6"/>
+  <path d="M486 179h10M451 211h46" stroke-width="1.6"/>
+  <path d="M434 228h80v11h6v12h-92v-12h6v-11Zm0 11h80" stroke-width="1.6"/>
+  <!-- Body trim stops at the entrance; no road or motion lines. -->
+  <path d="M143 182h282m98 0h90" stroke-width="1.2"/>
+  <rect x="177" y="193" width="38" height="16" rx="2" stroke-width="1.2"/>
+  <path d="M183 198h26m-26 5h26" stroke-width="1"/>
+  <!-- Both wheels and the fixed support feet meet the same ground level. -->
+  <circle cx="312" cy="226" r="25"/>
+  <circle cx="312" cy="226" r="8" stroke-width="1.4"/>
+  <circle cx="386" cy="226" r="25"/>
+  <circle cx="386" cy="226" r="8" stroke-width="1.4"/>
+  <path d="M164 226v25m-11 0h22M596 226v25m-11 0h22" stroke-width="1.8"/>
+</svg>

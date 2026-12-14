@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { burgers, signatureBurger, site } from '../data/site';
 import sidesImage from '../assets/sankou/sides-and-drinks.jpg';
 import SectionLabel from './SectionLabel.astro';
-import Icon from './Icon.astro';
+import DinerArtwork from './DinerArtwork.astro';
 ---
 <section class="menu section theme-dark" id="menu" aria-labelledby="menu-heading">
   <div class="container">
@@ -16,24 +16,27 @@ import Icon from './Icon.astro';
       <div class="signature-photo"><Image src={signatureBurger.image} alt="セグズバーガー" widths={[480, 720, 1000, 1254]} sizes="(max-width: 680px) 88vw, 50vw" width={1254} height={1254} format="webp" loading="lazy" /></div>
       <div class="signature-copy">
         <p class="menu-index"><span>01</span>SEGS ORIGINAL</p>
-        <p class="signature-en" lang="en">THE SEGS<br />BURGER<span class="signature-star" aria-hidden="true">✳</span></p>
+        <p class="signature-en" lang="en">THE SEGS<br />BURGER</p>
         <h3>{signatureBurger.name}</h3>
         <p class="signature-description">お店の名前を冠した、<br />オリジナルバーガー。<br />ビーフ100%の粗挽きパティを<br />お楽しみください。</p>
-        <span class="signature-bottom" lang="en">ONE BURGER. A HAPPY MOMENT.</span>
+        <div class="signature-footer"><span class="signature-bottom" lang="en">ONE BURGER.<br />A HAPPY MOMENT.</span><DinerArtwork kind="plate" class="signature-plate" /></div>
       </div>
     </article>
     <div class="burger-grid">
       {burgers.map((burger) => (
         <article class="burger" data-reveal>
           <div class="burger-photo"><Image src={burger.image} alt={burger.name} widths={[400, 600, 900, 1200]} sizes="(max-width: 680px) 88vw, 44vw" width={burger.image.width} height={burger.image.height} format="webp" loading="lazy" /></div>
-          <div class="burger-info"><span class="burger-number">{burger.number}</span><div><p lang="en">{burger.en}</p><h3>{burger.name}</h3></div><Icon name="star" size={23} /></div>
+          <div class="burger-info"><span class="burger-number">{burger.number}</span><div><p lang="en">{burger.en}</p><h3>{burger.name}</h3></div></div>
         </article>
       ))}
     </div>
-    <div class="menu-inquiry" data-reveal><p>メニューの詳細は、お気軽にお問い合わせください。</p><a class="text-link" href={site.telephoneHref}>電話で問い合わせる<Icon name="arrow" /></a></div>
+    <div class="menu-inquiry" data-reveal>
+      <div><p class="menu-resource-label">THE FULL FOOD MENU</p><p>既存HP掲載のフードメニューをご覧いただけます。</p></div>
+      <div class="menu-resource-actions"><a class="button button--paper" href={site.foodMenu}>フードメニューを確認する</a><a class="text-link" href={site.telephoneHref}>メニューについて電話で問い合わせる</a></div>
+    </div>
     <div class="sides-grid">
       <figure class="sides-photo" data-reveal><Image src={sidesImage} alt="フレンチフライやサイドメニュー、ボトルドリンクが並ぶテーブル" widths={[480, 720, 1000]} sizes="(max-width: 680px) 88vw, 45vw" width={1477} height={1108} format="webp" loading="lazy" /><figcaption lang="en">A LITTLE OF THIS. A LITTLE OF THAT.</figcaption></figure>
-      <div class="sides-copy" data-reveal><p class="sides-eyebrow">SIDES & DRINKS</p><h3 class="display" lang="en">MAKE IT<br /><span>YOUR WAY.</span></h3><h4>サイドも、ドリンクも。</h4><p>バーガーのおともに、もう一品。<br />シェアして楽しむサイドメニューや、<br />ソフトドリンク、アルコールもいろいろ。<br />その日の気分で、お好きな組み合わせを。</p><a class="text-link" href="#enjoy">テイクアウトもできます<Icon name="arrow" /></a></div>
+      <div class="sides-copy" data-reveal><p class="sides-eyebrow">SIDES & DRINKS</p><h3 class="display" lang="en">MAKE IT<br /><span>YOUR WAY.</span></h3><h4>サイドも、ドリンクも。</h4><p>バーガーのおともに、もう一品。<br />シェアして楽しむサイドメニューや、<br />ソフトドリンク、アルコールもいろいろ。<br />その日の気分で、お好きな組み合わせを。</p><div class="sides-actions"><a class="button button--yellow" href={site.drinkMenu}>ドリンクメニューを確認する</a><p>既存HP掲載のメニューをご覧いただけます。</p><a class="text-link" href="#enjoy">テイクアウトについて</a></div></div>
     </div>
   </div>
 </section>
@@ -41,17 +44,18 @@ import Icon from './Icon.astro';
 <style>
   .menu { position: relative; }
   .section-intro .display > span { color: var(--yellow); }
-  .signature { display: grid; grid-template-columns: 1.12fr 1fr; background: var(--paper); color: var(--ink); }
+  .signature { display: grid; grid-template-columns: 1.12fr 1fr; outline: 1px solid var(--line-light); outline-offset: 8px; background: var(--paper); color: var(--ink); }
   .signature-photo { min-width: 0; }
   .signature-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
-  .signature-copy { position: relative; padding: clamp(32px, 4vw, 64px); display: flex; flex-direction: column; align-items: flex-start; }
-  .menu-index { display: flex; align-items: center; gap: 18px; width: 100%; padding-bottom: 22px; border-bottom: 1px solid var(--line-dark); font: 600 12px/1 var(--font-display); letter-spacing: .12em; }
+  .signature-copy { position: relative; padding: clamp(32px, 4vw, 64px); display: flex; flex-direction: column; align-items: flex-start; background-image: url('../assets/decor/paper-grain.svg'); }
+  .menu-index { display: flex; align-items: center; gap: 18px; width: 100%; padding-bottom: 22px; border-bottom: 3px double var(--line-dark); font: 600 12px/1 var(--font-display); letter-spacing: .12em; }
   .menu-index span { color: var(--red); }
   .signature-en { position: relative; margin-top: 32px; font: 800 clamp(52px, 6.4vw, 88px)/.88 var(--font-display); letter-spacing: -.01em; }
-  .signature-star { position: absolute; right: -80px; bottom: -3px; color: var(--red); font: 400 66px/1 sans-serif; transform: rotate(12deg); }
   .signature h3 { margin-top: 22px; font-size: 22px; font-weight: 700; }
   .signature-description { margin-top: 22px; font-size: 13px; line-height: 2; }
-  .signature-bottom { margin-top: auto; padding-top: 32px; font: 500 11px/1.2 var(--font-display); letter-spacing: .13em; color: #6c6251; }
+  .signature-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; width: 100%; margin-top: auto; padding-top: 28px; }
+  .signature-bottom { font: 500 11px/1.5 var(--font-display); letter-spacing: .13em; color: #6c6251; }
+  .signature-footer :global(.signature-plate) { flex: 0 0 114px; width: 114px; transform: rotate(3deg); }
   .burger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px 36px; margin-top: 44px; }
   .burger-photo { overflow: hidden; }
   .burger-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
@@ -59,9 +63,12 @@ import Icon from './Icon.astro';
   .burger-number { font: 500 18px/1 var(--font-display); color: var(--yellow); align-self: flex-start; padding-top: 3px; }
   .burger-info p { font: 600 24px/1 var(--font-display); letter-spacing: .035em; }
   .burger-info h3 { margin-top: 8px; font-size: 14px; font-weight: 500; }
-  .burger-info > :global(svg) { margin-left: auto; color: var(--yellow); }
-  .menu-inquiry { display: flex; gap: 28px; justify-content: space-between; align-items: center; margin-top: 28px; }
+  .menu-inquiry { display: flex; gap: 28px; justify-content: space-between; align-items: center; margin-top: 40px; padding: 28px; border-block: 1px solid var(--line-light); background: var(--ink-soft); }
   .menu-inquiry p { color: var(--muted); font-size: 12px; }
+  .menu-inquiry .menu-resource-label { margin-bottom: 10px; font: 600 21px/1.2 var(--font-display); letter-spacing: .08em; color: var(--yellow); }
+  .menu-resource-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0; }
+  .menu-resource-actions .button { min-width: 270px; }
+  .menu-resource-actions .text-link { font-size: 11px; }
   .sides-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; margin-top: 100px; padding-top: 80px; border-top: 1px solid var(--line-light); }
   .sides-photo { padding: 8px 8px 0; background: var(--paper); color: var(--ink); transform: rotate(-2deg); }
   .sides-photo img { width: 100%; }
@@ -72,8 +79,10 @@ import Icon from './Icon.astro';
   .sides-copy h4 { margin-top: 26px; font-size: 22px; }
   .sides-copy > p:not(.sides-eyebrow) { margin-top: 18px; font-size: 13px; line-height: 2.1; color: var(--muted); }
   .sides-copy .text-link { margin-top: 24px; }
+  .sides-actions { margin-top: 28px; }
+  .sides-actions > p { margin-top: 10px; color: var(--muted); font-size: 10px; }
+  .sides-actions .text-link { margin-top: 12px; font-size: 12px; }
   @media (max-width: 1000px) {
-    .signature-star { font-size: 46px; right: -50px; }
     .signature h3 { font-size: 18px; }
     .signature-description { font-size: 12px; }
     .signature-copy { padding: 30px; }
@@ -83,17 +92,23 @@ import Icon from './Icon.astro';
     .signature-copy { padding: 28px 26px; }
     .menu-index { padding-bottom: 18px; }
     .signature-en { font-size: 66px; margin-top: 26px; }
-    .signature-star { font-size: 58px; right: -75px; }
     .signature h3 { font-size: 20px; margin-top: 18px; }
     .signature-description { font-size: 13px; margin-top: 16px; }
     .signature-description br { display: none; }
-    .signature-bottom { padding-top: 24px; font-size: 9px; }
+    .signature-bottom { font-size: 9px; }
+    .signature-footer { padding-top: 24px; }
+    .signature-footer :global(.signature-plate) { flex-basis: 104px; width: 104px; }
     .burger-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 32px; }
     .burger-info { padding-block: 20px; gap: 16px; }
     .burger-info p { font-size: 24px; }
     .burger-info h3 { font-size: 13px; }
-    .menu-inquiry { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
+    .menu-inquiry { flex-direction: column; align-items: stretch; gap: 20px; margin-top: 30px; padding: 24px 20px; }
     .menu-inquiry p { font-size: 11px; }
+    .menu-inquiry .menu-resource-label { font-size: 22px; }
+    .menu-resource-actions { align-items: stretch; }
+    .menu-resource-actions .button { min-width: 0; padding-inline: 12px; }
+    .menu-resource-actions .text-link { align-self: flex-start; font-size: 10px; }
+    .sides-actions .button { width: 100%; }
     .sides-grid { grid-template-columns: 1fr; margin-top: 58px; padding-top: 56px; gap: 40px; }
     .sides-photo { margin-inline: 5px; }
     .sides-photo figcaption { font-size: 9px; }

@@ -22,11 +22,11 @@ import SectionLabel from './SectionLabel.astro';
           <div><dt>SEATS<span>お席</span></dt><dd>店内17席 ／ テラス14席<br />7名様用個室あり</dd></div>
           <div><dt>PAYMENT<span>お支払い</span></dt><dd>{site.payment}</dd></div>
         </dl>
-        <a class="store-telephone" href={site.telephoneHref}><Icon name="phone" size={26} /><span><small>お電話でのお問い合わせ・ご相談</small><strong>{site.telephone}</strong></span><Icon name="diagonal" size={22} /></a>
+        <a class="store-telephone" href={site.telephoneHref}><Icon name="phone" size={26} /><span><small>お電話でのお問い合わせ・ご相談</small><strong>{site.telephone}</strong></span></a>
       </div>
       <div class="access-location" data-reveal>
         <figure class="sign-photo"><Image src={sign} alt="Segs Cafe&Dinerの目印となる道路沿いの黄色い看板" widths={[480, 720, 1000]} sizes="(max-width: 680px) 88vw, 43vw" width={1448} height={1086} format="webp" loading="lazy" /><figcaption><Icon name="pin" size={16} /><span>LOOK FOR THE YELLOW SIGN.</span></figcaption></figure>
-        <a class="button button--yellow map-button" href={site.map} target="_blank" rel="noopener noreferrer"><span><Icon name="pin" size={21} />Googleマップで見る</span><Icon name="diagonal" /></a>
+        <a class="button button--yellow map-button" href={site.map} target="_blank" rel="noopener noreferrer"><span><Icon name="pin" size={21} />Googleマップで見る</span></a>
         <div class="routes"><p class="routes-title"><Icon name="car" size={20} />BY CAR<span>お車でのアクセス</span></p>{accessRoutes.map((route) => <div class="route"><p>{route.from}</p><span>車で<strong>{route.minutes}</strong>分</span></div>)}<p class="routes-note">※所要時間は目安です。</p></div>
       </div>
     </div>

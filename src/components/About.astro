@@ -2,14 +2,13 @@
 import { Image } from 'astro:assets';
 import burger from '../assets/basic-burger.png';
 import SectionLabel from './SectionLabel.astro';
-import Icon from './Icon.astro';
 ---
 <section class="about section theme-light" id="about" aria-labelledby="about-heading">
   <div class="about-grid container">
     <div class="about-visual" data-reveal>
       <figure class="about-photo"><Image src={burger} alt="ビーフパティと野菜を重ねたベーシックバーガー" widths={[480, 720, 1000]} sizes="(max-width: 680px) 86vw, 43vw" width={1274} height={1234} format="webp" loading="lazy" /></figure>
       <p class="about-photo-note" lang="en">BEEF. BUNS. HAPPINESS.</p>
-      <div class="about-tag" aria-hidden="true"><span>MADE FOR</span><strong>YOUR<br />GOOD DAY.</strong><Icon name="star" size={18} /></div>
+      <div class="about-tag" aria-hidden="true"><span>MADE FOR</span><strong>YOUR<br />GOOD DAY.</strong></div>
     </div>
     <div class="about-copy">
       <SectionLabel number="01" text="WHAT MAKES SEGS" />
@@ -23,7 +22,7 @@ import Icon from './Icon.astro';
     </div>
   </div>
   <div class="about-message container" data-reveal>
-    <Icon name="star" size={25} />
+    
     <p>「お客様が元気になるお手伝いをすること」<span>それが、Segsの想いです。</span></p>
     <span class="about-sign" lang="en">That's what Segs is for.</span>
   </div>
@@ -35,10 +34,9 @@ import Icon from './Icon.astro';
   .about-photo { padding: 10px; background: var(--paper-light); box-shadow: 0 10px 32px #2a211b12; transform: rotate(-3deg); }
   .about-photo img { width: 100%; }
   .about-photo-note { margin-top: 20px; text-align: center; font: 600 13px/1 var(--font-display); letter-spacing: .16em; transform: rotate(-3deg); }
-  .about-tag { position: absolute; bottom: 4px; right: -20px; display: flex; flex-direction: column; align-items: center; padding: 20px 26px; background: var(--red); color: var(--paper); text-align: center; transform: rotate(7deg); }
+  .about-tag { position: absolute; bottom: 4px; right: -20px; display: flex; flex-direction: column; align-items: center; padding: 20px 26px; border: 1px solid var(--paper); outline: 3px solid var(--red); background-color: var(--red); background-image: url('../assets/decor/paper-grain.svg'); color: var(--paper); text-align: center; transform: rotate(7deg); }
   .about-tag > span { font: 500 11px/1 var(--font-display); letter-spacing: .14em; margin-bottom: 7px; }
   .about-tag strong { font: 700 32px/.96 var(--font-display); }
-  .about-tag :global(svg) { margin-top: 10px; }
   .about-copy h2 { font-size: clamp(30px, 3.45vw, 48px); line-height: 1.65; letter-spacing: .09em; }
   .about-copy h2 span { background: linear-gradient(transparent 75%, var(--yellow) 75%, var(--yellow) 94%, transparent 94%); }
   .about-lead { margin-top: 24px; font-size: 14px; line-height: 2.1; }
@@ -48,6 +46,7 @@ import Icon from './Icon.astro';
   .about-points dt span { color: var(--red); font-size: 12px; }
   .about-points dd { margin-top: 11px; margin-left: 27px; font-size: 12px; line-height: 1.9; opacity: .8; }
   .about-message { display: flex; align-items: center; gap: 26px; margin-top: 80px; border-top: 1px solid var(--line-dark); padding-top: 35px; }
+  .about-message::before { content: ''; align-self: stretch; flex: 0 0 3px; background: var(--red); }
   .about-message > :global(svg) { color: var(--red); }
   .about-message p { font-size: 16px; font-weight: 600; letter-spacing: .03em; }
   .about-message p span { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; }

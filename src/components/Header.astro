@@ -23,7 +23,7 @@ import Icon from './Icon.astro';
       </summary>
       <nav class="mobile-panel" id="mobile-navigation" aria-label="スマートフォンナビゲーション" data-mobile-panel data-lenis-prevent>
         {navigation.map((item, index) => (
-          <a href={item.href}><span class="mobile-panel__number">0{index + 1}</span><span lang="en">{item.en}</span><small>{item.label}</small><Icon name="diagonal" size={20} /></a>
+          <a href={item.href}><span class="mobile-panel__number">0{index + 1}</span><span lang="en">{item.en}</span><small>{item.label}</small></a>
         ))}
         <div class="mobile-panel__contact">
           <a href={site.telephoneHref}><Icon name="phone" size={18} />{site.telephone}</a>
