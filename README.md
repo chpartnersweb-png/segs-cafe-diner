@@ -1,43 +1,53 @@
-# Astro Starter Kit: Minimal
+# Segs Cafe&Diner
 
-```sh
-npm create astro@latest -- --template minimal
+千葉県成田市並木町のSegs Cafe&Dinerの店舗サイト。Astro・CSS・GSAP・Lenisで構成しています。
+
+## 開発
+
+AGENTS.mdの指定に従い、開発サーバーはバックグラウンドで起動します。
+
+```powershell
+npm run dev -- --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+サーバーの管理：
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```powershell
+npm run astro -- dev status
+npm run astro -- dev logs
+npm run astro -- dev stop
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+ビルドとプレビュー：
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```powershell
+npm run build
+npm run preview
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 編集するファイル
 
-## 🧞 Commands
+| 内容 | ファイル |
+| --- | --- |
+| 店名・住所・電話・営業時間・SNS・メニュー名・サービス | `src/data/site.ts` |
+| ページ全体の組み合わせ | `src/pages/index.astro` |
+| 各セクションの文章・レイアウト・専用CSS | `src/components/*.astro` |
+| 色・フォント・共通ボタン・余白 | `src/styles/global.css` |
+| スクロール・表示アニメーション・メニュー操作 | `src/scripts/site.ts` |
+| title・description・構造化データ・OGP | `src/layouts/SiteLayout.astro` |
+| 制作計画 | `docs/website-plan.md` |
+| 実装内容と確認時のメモ | `docs/implementation-notes.md` |
 
-All commands are run from the root of the project, from a terminal:
+## 公開前の設定
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+公開ドメインが決まったら、`astro.config.mjs` の `defineConfig` に正式な `site` を指定してください。設定するとcanonical・OGPのURLとバーガー画像を出力します。仮のドメインやlocalhostをメタ情報へ固定しない構成です。
 
-## 👀 Want to learn more?
+```js
+export default defineConfig({
+  site: 'https://正式な公開ドメイン',
+});
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+価格・商品説明・セット条件・駐車場・BBQや貸切の詳細は、店舗確認後に追加してください。支払い方法は依頼文の「現金のみ」を採用しています。
+
+実装後の表示確認・ビルド・動作確認は、ユーザーの指定により実施していません。

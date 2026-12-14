@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import sign from '../assets/sankou/segs-roadside-sign.png';
+import { site, accessRoutes } from '../data/site';
+import Icon from './Icon.astro';
+import SectionLabel from './SectionLabel.astro';
+---
+<section class="access section theme-light" id="access" aria-labelledby="access-heading">
+  <div class="container">
+    <SectionLabel number="05" text="SEE YOU AT SEGS" />
+    <div class="section-intro">
+      <h2 class="display" id="access-heading" lang="en" data-reveal>COME ON<br />OVER.</h2>
+      <div class="section-intro__copy" data-reveal><h3>成田市並木町で、待っています。</h3><p>この黄色い看板を目印に。<br />ランチにも、ディナーにも。<br />おいしい時間を、過ごしに来てください。</p></div>
+    </div>
+    <div class="access-grid">
+      <div class="store-information" data-reveal>
+        <p class="store-name">{site.name}</p>
+        <p class="store-address">〒{site.postalCode}<br />{site.address}</p>
+        <dl class="store-details">
+          <div class="hours-row"><dt>OPEN<span>営業時間</span></dt><dd><p class="hours-caption">平日・土日祝 共通</p>{site.hours.map((hours) => <p class="store-hours"><span>{hours.label}</span><strong>{hours.time}</strong><small>L.O. {hours.lastOrder}</small></p>)}</dd></div>
+          <div><dt>CLOSED<span>定休日</span></dt><dd>{site.closed}</dd></div>
+          <div><dt>SEATS<span>お席</span></dt><dd>店内17席 ／ テラス14席<br />7名様用個室あり</dd></div>
+          <div><dt>PAYMENT<span>お支払い</span></dt><dd>{site.payment}</dd></div>
+        </dl>
+        <a class="store-telephone" href={site.telephoneHref}><Icon name="phone" size={26} /><span><small>お電話でのお問い合わせ・ご相談</small><strong>{site.telephone}</strong></span><Icon name="diagonal" size={22} /></a>
+      </div>
+      <div class="access-location" data-reveal>
+        <figure class="sign-photo"><Image src={sign} alt="Segs Cafe&Dinerの目印となる道路沿いの黄色い看板" widths={[480, 720, 1000]} sizes="(max-width: 680px) 88vw, 43vw" width={1448} height={1086} format="webp" loading="lazy" /><figcaption><Icon name="pin" size={16} /><span>LOOK FOR THE YELLOW SIGN.</span></figcaption></figure>
+        <a class="button button--yellow map-button" href={site.map} target="_blank" rel="noopener noreferrer"><span><Icon name="pin" size={21} />Googleマップで見る</span><Icon name="diagonal" /></a>
+        <div class="routes"><p class="routes-title"><Icon name="car" size={20} />BY CAR<span>お車でのアクセス</span></p>{accessRoutes.map((route) => <div class="route"><p>{route.from}</p><span>車で<strong>{route.minutes}</strong>分</span></div>)}<p class="routes-note">※所要時間は目安です。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 8vw, 112px); align-items: start; }
+  .store-name { font: 700 40px/1 var(--font-display); }
+  .store-address { margin-top: 22px; font-size: 14px; line-height: 2; }
+  .store-details { margin-top: 30px; border-top: 1px solid var(--line-dark); }
+  .store-details > div { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: start; padding-block: 21px; border-bottom: 1px solid var(--line-dark); }
+  .store-details dt { font: 600 14px/1.2 var(--font-display); letter-spacing: .06em; padding-top: 2px; }
+  .store-details dt > span { display: block; margin-top: 7px; font: 400 10px/1.4 var(--font-body); letter-spacing: 0; opacity: .7; }
+  .store-details dd { font-size: 12px; line-height: 1.9; }
+  .hours-caption { font-size: 10px; opacity: .7; margin-bottom: 12px; }
+  .store-hours { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; }
+  .store-hours + .store-hours { margin-top: 9px; }
+  .store-hours > span { width: 39px; color: var(--red); font: 600 11px/1 var(--font-display); }
+  .store-hours strong { font: 500 23px/1.2 var(--font-display); white-space: nowrap; }
+  .store-hours small { font: 500 11px/1 var(--font-display); white-space: nowrap; }
+  .store-telephone { display: flex; align-items: center; gap: 17px; margin-top: 28px; padding-block: 10px; }
+  .store-telephone > span { display: flex; flex-direction: column; gap: 8px; }
+  .store-telephone small { font-size: 10px; }
+  .store-telephone strong { font: 600 clamp(32px, 3.2vw, 44px)/1 var(--font-display); letter-spacing: .015em; }
+  .store-telephone > :global(svg:last-child) { margin-left: auto; }
+  .store-telephone:hover { color: var(--red); }
+  .sign-photo { position: relative; }
+  .sign-photo img { width: 100%; }
+  .sign-photo figcaption { display: inline-flex; align-items: center; gap: 10px; position: absolute; bottom: 0; left: 0; background: var(--paper); padding: 15px 17px 0 0; font: 600 12px/1.2 var(--font-display); letter-spacing: .08em; }
+  .sign-photo figcaption :global(svg) { color: var(--red); }
+  .map-button { width: 100%; margin-top: 22px; }
+  .map-button > span { display: flex; align-items: center; gap: 12px; }
+  .map-button:hover { background: var(--ink); color: var(--paper); }
+  .routes { margin-top: 36px; }
+  .routes-title { display: flex; align-items: center; gap: 12px; font: 600 15px/1 var(--font-display); letter-spacing: .05em; padding-bottom: 20px; border-bottom: 1px solid var(--line-dark); }
+  .routes-title > span { margin-left: auto; font: 400 11px/1.3 var(--font-body); }
+  .route { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 17px; border-bottom: 1px solid var(--line-dark); }
+  .route > p { font-size: 12px; }
+  .route > span { display: flex; align-items: baseline; gap: 6px; font-size: 10px; white-space: nowrap; }
+  .route strong { font: 600 40px/.9 var(--font-display); }
+  .routes-note { font-size: 10px; margin-top: 14px; opacity: .65; }
+  @media (max-width: 1000px) { .access-grid { gap: 40px; } .store-details > div { grid-template-columns: 70px 1fr; gap: 16px; } .store-hours { gap: 5px 8px; } .store-hours small { width: 100%; padding-left: 47px; } }
+  @media (max-width: 680px) {
+    .access-grid { grid-template-columns: 1fr; gap: 44px; }
+    .store-name { font-size: 37px; }
+    .store-address { margin-top: 18px; font-size: 13px; }
+    .store-details { margin-top: 24px; }
+    .store-details > div { grid-template-columns: 76px 1fr; padding-block: 20px; gap: 18px; }
+    .store-hours { gap: 5px 10px; }
+    .store-hours strong { font-size: 25px; }
+    .store-hours small { width: auto; padding-left: 0; }
+    .store-telephone strong { font-size: 38px; }
+    .store-telephone > :global(svg:first-child) { width: 22px; }
+    .sign-photo figcaption { font-size: 10px; }
+    .route > p { font-size: 11px; }
+    .route { gap: 12px; }
+  }
+  @media (max-width: 390px) { .store-hours small { width: 100%; padding-left: 49px; } .store-telephone strong { font-size: 35px; } }
+</style>

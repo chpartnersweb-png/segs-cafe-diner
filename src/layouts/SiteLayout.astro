@@ -1,0 +1,76 @@
+---
+import { getImage } from 'astro:assets';
+import { site } from '../data/site';
+import burgerImage from '../assets/segs-burger.png';
+import logoImage from '../assets/logo.png';
+import '../styles/global.css';
+
+const title = 'Segs Cafe&Diner｜成田のビーフ100%オリジナルバーガー';
+const description = '千葉県成田市並木町のSegs Cafe&Diner。ビーフ100%の粗挽きパティのオリジナルバーガーと、たっぷりのフレンチフライ。テラス席・7名様用個室あり。テイクアウト、手ぶらBBQ・貸切のご相談も。月曜定休。';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const favicon = await getImage({ src: logoImage, width: 64, format: 'png' });
+const socialImage = Astro.site
+  ? new URL((await getImage({ src: burgerImage, width: 1200, format: 'jpg' })).src, Astro.site)
+  : undefined;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  description,
+  telephone: site.telephone,
+  servesCuisine: ['ハンバーガー', 'アメリカ料理'],
+  paymentAccepted: 'Cash',
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: site.postalCode,
+    addressRegion: '千葉県',
+    addressLocality: '成田市',
+    streetAddress: '並木町143-24',
+    addressCountry: 'JP',
+  },
+  openingHoursSpecification: site.hours.map(({ time }) => {
+    const [opens, closes] = time.split('–');
+    return {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens,
+      closes,
+    };
+  }),
+  sameAs: [site.instagram],
+  ...(canonical ? { url: canonical.href } : {}),
+  ...(socialImage ? { image: socialImage.href } : {}),
+};
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191714" />
+    <meta name="description" content={description} />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href={favicon.src} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {socialImage && <meta property="og:image" content={socialImage.href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">本文へ移動する</a>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

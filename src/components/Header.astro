@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { navigation, site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<header class="site-header" data-header>
+  <div class="header-inner container">
+    <a class="brand" href="#top" aria-label="Segs Cafe&Diner トップへ">
+      <Image src={logo} alt="" width={54} height={62} format="webp" loading="eager" />
+      <span class="brand-wordmark"><span>SEGS</span><small>Cafe&Diner</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="メインナビゲーション">
+      {navigation.map((item) => <a href={item.href} data-nav-link>{item.label}</a>)}
+    </nav>
+    <a class="header-phone" href={site.telephoneHref}>
+      <Icon name="phone" size={16} /><span>{site.telephone}</span>
+    </a>
+    <details class="mobile-menu" data-mobile-menu>
+      <summary aria-label="ナビゲーションメニュー" aria-controls="mobile-navigation">
+        <span class="menu-label">MENU</span>
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </summary>
+      <nav class="mobile-panel" id="mobile-navigation" aria-label="スマートフォンナビゲーション" data-mobile-panel data-lenis-prevent>
+        {navigation.map((item, index) => (
+          <a href={item.href}><span class="mobile-panel__number">0{index + 1}</span><span lang="en">{item.en}</span><small>{item.label}</small><Icon name="diagonal" size={20} /></a>
+        ))}
+        <div class="mobile-panel__contact">
+          <a href={site.telephoneHref}><Icon name="phone" size={18} />{site.telephone}</a>
+          <p>月曜定休 / お支払いは現金のみ</p>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 90; height: var(--header-height); background: rgba(25, 23, 20, .97); border-bottom: 1px solid var(--line-light); }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand img { width: 44px; height: 52px; object-fit: contain; }
+  .brand-wordmark { display: flex; flex-direction: column; line-height: .9; }
+  .brand-wordmark > span { font: 800 34px/.9 var(--font-display); letter-spacing: .035em; }
+  .brand-wordmark small { margin-top: 5px; font: 500 12px/1 var(--font-display); letter-spacing: .085em; }
+  .desktop-nav { display: flex; gap: clamp(18px, 2.3vw, 32px); align-items: center; margin-left: auto; }
+  .desktop-nav a { position: relative; padding-block: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .desktop-nav a::after { content: ''; position: absolute; left: 0; bottom: 3px; width: 100%; height: 2px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .desktop-nav a:hover::after, .desktop-nav a[aria-current]::after { transform: scaleX(1); }
+  .header-phone { display: inline-flex; gap: 10px; align-items: center; padding: 13px 20px; border: 1px solid var(--line-light); font: 600 20px/1 var(--font-display); letter-spacing: .045em; white-space: nowrap; transition: color .2s, border-color .2s; }
+  .header-phone:hover { color: var(--yellow); border-color: var(--yellow); }
+  .mobile-menu { display: none; }
+  @media (max-width: 1100px) {
+    .header-inner { gap: 24px; }
+    .desktop-nav { gap: 20px; }
+    .header-phone { padding: 12px; font-size: 18px; }
+  }
+  @media (max-width: 960px) {
+    .header-inner { gap: 20px; }
+    .desktop-nav { display: none; }
+    .header-phone { margin-left: auto; }
+    .mobile-menu { display: block; }
+    summary { display: flex; align-items: center; gap: 12px; min-height: 44px; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .menu-label { font: 600 13px/1 var(--font-display); letter-spacing: .12em; }
+    .menu-lines { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 24px; height: 28px; }
+    .menu-lines span { height: 1px; width: 24px; background: var(--paper); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+    details[open]:not([data-expanded='false']) .menu-lines span:first-child { transform: translateY(4px) rotate(45deg); }
+    details[open]:not([data-expanded='false']) .menu-lines span:last-child { transform: translateY(-4px) rotate(-45deg); }
+    .mobile-panel { position: absolute; top: 100%; left: 0; right: 0; padding: 24px var(--gutter) 32px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 30px #0003; max-height: calc(100dvh - var(--header-height) - 80px); overflow-y: auto; overscroll-behavior: contain; }
+    .mobile-panel > a { display: flex; align-items: center; gap: 14px; min-height: 72px; border-bottom: 1px solid var(--line-dark); }
+    .mobile-panel__number { font: 500 13px/1 var(--font-display); color: var(--red); }
+    .mobile-panel [lang='en'] { font: 700 32px/1 var(--font-display); }
+    .mobile-panel small { font-size: 12px; margin-left: auto; }
+    .mobile-panel__contact { padding-top: 24px; }
+    .mobile-panel__contact a { display: inline-flex; align-items: center; gap: 12px; font: 600 26px/1.4 var(--font-display); }
+    .mobile-panel__contact p { margin-top: 8px; font-size: 11px; }
+  }
+  @media (max-width: 680px) {
+    .brand { gap: 8px; }
+    .brand img { width: 34px; height: 43px; }
+    .brand-wordmark > span { font-size: 28px; }
+    .brand-wordmark small { font-size: 10px; }
+    .header-phone { display: none; }
+    .mobile-menu { margin-left: auto; }
+  }
+</style>

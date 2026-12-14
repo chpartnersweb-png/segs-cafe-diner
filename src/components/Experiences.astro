@@ -1,0 +1,96 @@
+---
+import { experiences, otherServices, site } from '../data/site';
+import Icon from './Icon.astro';
+import SectionLabel from './SectionLabel.astro';
+---
+<section class="experiences section theme-yellow" id="enjoy" aria-labelledby="enjoy-heading">
+  <div class="container">
+    <SectionLabel number="04" text="FIND YOUR WAY TO ENJOY" />
+    <div class="section-intro">
+      <h2 class="display" id="enjoy-heading" lang="en" data-reveal>MORE THAN<br />A BURGER.</h2>
+      <div class="section-intro__copy" data-reveal><h3>食べる時間の、その先も。</h3><p>おうちで楽しむ日も、みんなで集まる日も。<br />お客様の「楽しい」をお手伝いする、<br />Segsのいろいろな楽しみ方。</p></div>
+    </div>
+    <div class="experience-grid">
+      {experiences.map((experience) => (
+        <article class="experience" data-reveal>
+          <div class="experience-top"><span>{experience.number}</span><Icon name={experience.icon} size={54} /><span class="experience-badge">{experience.badge}</span></div>
+          <h3 lang="en">{experience.en}</h3>
+          <h4>{experience.title}</h4>
+          <p>{experience.description}</p>
+          <a class="experience-cta" href={site.telephoneHref}><Icon name="phone" size={18} /><span><strong>{experience.cta}</strong><small>{site.telephone}</small></span><Icon name="arrow" size={18} /></a>
+        </article>
+      ))}
+    </div>
+    <details class="more-services" data-services-details>
+      <summary aria-controls="more-services-panel"><span class="more-services__heading"><span lang="en">AND MORE…</span><strong>もっと、Segsでできること。</strong></span><span class="details-plus" aria-hidden="true"></span></summary>
+      <div class="more-services__panel" id="more-services-panel" data-services-panel>
+        <div class="more-services__body"><p>食事のほかにも、いろいろなことをご相談いただけます。</p><ul>{otherServices.map((service) => <li><Icon name="star" size={13} />{service}</li>)}</ul><p class="services-note">ご利用内容や条件など、詳しくはお電話でお問い合わせください。</p><a class="text-link" href={site.telephoneHref}>Segsに相談する<Icon name="arrow" /></a></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+  .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .experience { display: flex; flex-direction: column; padding: 32px 32px 0; border-right: 1px solid var(--line-dark); }
+  .experience:first-child { padding-left: 0; }
+  .experience:last-child { padding-right: 0; border-right: 0; }
+  .experience-top { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 27px; }
+  .experience-top > span:first-child { font: 500 12px/1 var(--font-display); margin-top: 6px; }
+  .experience-top > :global(svg) { margin-top: 6px; }
+  .experience-badge { margin-left: auto; border: 1px solid var(--ink); padding: 5px 8px; font-size: 10px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .experience h3 { font: 800 clamp(42px, 5vw, 66px)/1 var(--font-display); }
+  .experience h4 { margin-top: 18px; font-size: 18px; letter-spacing: .02em; }
+  .experience > p { font-size: 12px; line-height: 2; margin-top: 16px; margin-bottom: 26px; }
+  .experience-cta { display: grid; grid-template-columns: 18px minmax(0, 1fr) 18px; align-items: center; gap: 10px; min-height: 78px; padding: 15px 14px; margin-top: auto; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 #19171433; transition: background-color .25s, color .25s, transform .25s, box-shadow .25s; }
+  .experience-cta strong { display: block; font-size: 11px; font-weight: 700; line-height: 1.6; }
+  .experience-cta small { display: block; margin-top: 5px; font: 500 20px/1 var(--font-display); letter-spacing: .045em; color: var(--yellow); }
+  .experience-cta > :global(svg:last-child) { transition: transform .25s; }
+  .experience-cta:focus-visible { outline-color: var(--ink); }
+  @media (hover: hover) {
+    .experience-cta:hover { background: var(--paper); color: var(--ink); transform: translateY(-2px); box-shadow: 4px 5px 0 #19171433; }
+    .experience-cta:hover small { color: var(--ink); }
+    .experience-cta:hover > :global(svg:last-child) { transform: translateX(3px); }
+  }
+  .more-services { margin-top: 64px; background: #f4ecd84d; padding-inline: 30px; }
+  .more-services summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 25px; list-style: none; }
+  .more-services summary::-webkit-details-marker { display: none; }
+  .more-services__heading { display: flex; align-items: center; gap: 32px; }
+  .more-services__heading > span { font: 700 26px/1 var(--font-display); }
+  .more-services__heading strong { font-size: 14px; }
+  .details-plus { width: 20px; height: 20px; position: relative; flex-shrink: 0; }
+  .details-plus::before, .details-plus::after { content: ''; width: 20px; height: 1px; background: var(--ink); position: absolute; top: 9px; left: 0; }
+  .details-plus::after { transform: rotate(90deg); transition: transform .2s; }
+  details[open]:not([data-expanded='false']) .details-plus::after { transform: rotate(0); }
+  .more-services__panel { overflow: hidden; }
+  .more-services__body { padding-block: 0 30px; border-top: 1px solid var(--line-dark); }
+  .more-services__body > p:first-child { margin-top: 24px; font-size: 12px; }
+  .more-services ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; margin-block: 26px; }
+  .more-services li { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .services-note { font-size: 11px; opacity: .8; }
+  .more-services .text-link { margin-top: 14px; }
+  @media (max-width: 1000px) { .experience { padding-inline: 22px; } .experience-top { gap: 12px; flex-wrap: wrap; } .experience-badge { font-size: 9px; padding-inline: 6px; } .experience h4 { font-size: 15px; } }
+  @media (max-width: 680px) {
+    .experience-grid { grid-template-columns: 1fr; }
+    .experience, .experience:first-child, .experience:last-child { padding: 28px 0 34px; border-right: 0; }
+    .experience + .experience { border-top: 1px solid var(--ink); }
+    .experience:last-child { padding-bottom: 0; }
+    .experience-top { margin-bottom: 20px; gap: 20px; align-items: center; }
+    .experience-top > :global(svg) { width: 44px; height: 44px; margin-top: 0; }
+    .experience-top > span:first-child { margin-top: 0; }
+    .experience-badge { font-size: 10px; padding: 6px 10px; }
+    .experience h3 { font-size: 56px; }
+    .experience h4 { font-size: 19px; margin-top: 14px; }
+    .experience > p { font-size: 13px; margin-top: 14px; }
+    .experience-cta { min-height: 80px; padding-inline: 20px; gap: 15px; }
+    .experience-cta strong { font-size: 13px; }
+    .experience-cta small { font-size: 21px; }
+    .more-services { margin-top: 42px; padding-inline: 20px; }
+    .more-services summary { padding-block: 22px; }
+    .more-services__heading { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .more-services__heading > span { font-size: 23px; }
+    .more-services__heading strong { font-size: 12px; }
+    .more-services ul { grid-template-columns: 1fr; gap: 16px; }
+    .more-services li { font-size: 12px; }
+  }
+</style>
